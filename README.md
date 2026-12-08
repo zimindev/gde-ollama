@@ -9,7 +9,7 @@ and after the download they work offline.
 All commands, scripts and your own models: [cli-ollama](https://github.com/zimindev/cli-ollama)
 
 **Jump to:** [Ubuntu](#-ubuntu) · [Fedora](#-fedora) · [Arch Linux](#-arch-linux) · [openSUSE](#-opensuse) ·
-[First model](#-run-your-first-model) · [Settings](#️-settings) · [Uninstall](#️-uninstall)
+[First model](#-run-your-first-model) · [Qwen3 8B](#-install-qwen3-8b) · [Settings](#️-settings) · [Uninstall](#️-uninstall)
 
 ---
 
@@ -199,6 +199,66 @@ curl http://localhost:11434/api/chat -d '{
 ```
 
 Apps made for the OpenAI API can use `http://localhost:11434/v1` as the base URL (any text as the API key).
+
+---
+
+## 🐉 Install Qwen3 8B
+
+**`qwen3:8b`** is a good all-round model from Alibaba: chat, many languages, code, and a "thinking" mode.
+License: Apache 2.0.
+
+| | |
+| --- | --- |
+| Download / disk | 5.2 GB |
+| Memory while running | about 6 GB **free** RAM or GPU memory (with the 4096-token context) |
+| Comfortable computer | 16 GB RAM, or a GPU with 8 GB |
+
+**1.** Check that Ollama is running and that you have enough free memory (the **available** column):
+
+```bash
+systemctl is-active ollama
+free -h
+```
+
+**2.** Download the model:
+
+```bash
+ollama pull qwen3:8b
+```
+
+If the download breaks off, run the same command again; it continues where it stopped.
+
+**3.** Check that it is there:
+
+```bash
+ollama list
+```
+
+```
+NAME        ID              SIZE      MODIFIED
+qwen3:8b    500a1f067a9f    5.2 GB    3 minutes ago
+```
+
+**4.** Start the chat (exit with `/bye`):
+
+```bash
+ollama run qwen3:8b
+```
+
+By default the model "thinks" before it answers. For faster answers turn that off:
+
+```bash
+ollama run qwen3:8b --think=false
+```
+
+**Not enough memory?** Take the smaller version, 2.5 GB: `ollama run qwen3:4b`
+
+**Unload from memory / delete from disk:**
+
+```bash
+ollama stop qwen3:8b
+ollama rm qwen3:8b
+```
 
 ---
 
