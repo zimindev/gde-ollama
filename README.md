@@ -6,6 +6,8 @@ and after the download they work offline.
 
 *Written December 2026, Ollama 0.40.*
 
+All commands, scripts and your own models: [cli-ollama](https://github.com/zimindev/cli-ollama)
+
 **Jump to:** [Ubuntu](#-ubuntu) · [Fedora](#-fedora) · [Arch Linux](#-arch-linux) · [openSUSE](#-opensuse) ·
 [First model](#-run-your-first-model) · [Settings](#️-settings) · [Uninstall](#️-uninstall)
 
